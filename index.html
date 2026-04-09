@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectroVolt Instalații – Electrician Autorizat Cluj-Napoca</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Barlow:wght@300;400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0a0a0a;
+      --surface:  #141414;
+      --surface2: #1f2937;
+      --accent:   #f59e0b;
+      --accent2:  #fbbf24;
+      --text:     #f3f4f6;
+      --muted:    #9ca3af;
+      --border:   #2d3748;
+      --radius:   8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ======================== DEMO BANNER ======================== */
+    #demo-banner {
+      background: linear-gradient(135deg, #1e3a5f, #2563eb);
+      color: white;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-family: sans-serif;
+      position: sticky;
+      top: 0;
+      z-index: 99999;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ======================== NAV ======================== */
+    nav {
+      position: fixed;
+      top: 48px;
+      left: 0; right: 0;
+      z-index: 9000;
+      padding: 0 5%;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(10,10,10,0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.6);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 40px; height: 40px;
+      background: var(--accent);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .nav-logo-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--text);
+      letter-spacing: 0.5px;
+    }
+    .nav-logo-text span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent);
+      color: #000 !important;
+      padding: 9px 22px;
+      border-radius: 5px;
+      font-weight: 700 !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: var(--accent2) !important; transform: translateY(-1px); }
+    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 26px; height: 2px; background: var(--text); transition: 0.3s; }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 118px; left: 0; right: 0;
+      background: rgba(10,10,10,0.98);
+      padding: 24px 5%;
+      z-index: 8999;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: var(--text); text-decoration: none; font-size: 1.1rem; font-weight: 500; }
+
+    /* ======================== HERO ======================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 118px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(245,158,11,0.08) 0%, transparent 60%),
+        linear-gradient(220deg, #0a0a0a 40%, #1a1200 100%);
+    }
+    .hero-diagonal {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 45%;
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+      background: linear-gradient(160deg, #1f2937 0%, #111827 100%);
+      overflow: hidden;
+    }
+    .hero-diagonal::after {
+      content: '⚡';
+      position: absolute;
+      font-size: 280px;
+      opacity: 0.04;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    /* Animated electric lines */
+    .hero-diagonal::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(245,158,11,0.03) 40px,
+        rgba(245,158,11,0.03) 41px
+      );
+    }
+    .hero-bg-icon {
+      position: absolute;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 200px;
+      opacity: 0.12;
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.12; filter: drop-shadow(0 0 0px #f59e0b); }
+      50% { opacity: 0.2; filter: drop-shadow(0 0 30px #f59e0b); }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 5%;
+      max-width: 680px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245,158,11,0.15);
+      border: 1px solid rgba(245,158,11,0.3);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s forwards;
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      line-height: 1.05;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.4s forwards;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 520px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.6s forwards;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.8s forwards;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      padding: 14px 32px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      background: var(--accent2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(245,158,11,0.35);
+    }
+    .btn-outline {
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 12px 28px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      opacity: 0;
+      animation: fadeUp 0.6s 1s forwards;
+    }
+    .hero-stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 2.4rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .hero-stat-lbl {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ======================== SECTIONS COMMON ======================== */
+    section { padding: 100px 5%; }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .section-title span { color: var(--accent); }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ======================== SERVICII ======================== */
+    #servicii { background: var(--surface); }
+    .servicii-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .serviciu-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .serviciu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+      transform-origin: left;
+    }
+    .serviciu-card:hover::before { transform: scaleX(1); }
+    .serviciu-card:hover {
+      border-color: rgba(245,158,11,0.4);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    }
+    .serviciu-icon {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .serviciu-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .serviciu-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .serviciu-pret {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+      background: rgba(245,158,11,0.1);
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 4px;
+    }
+
+    /* ======================== DE CE NOI ======================== */
+    #de-ce-noi {
+      background: var(--bg);
+    }
+    .de-ce-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin-top: 0;
+    }
+    .de-ce-card {
+      text-align: center;
+      padding: 40px 24px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .de-ce-card:hover {
+      border-color: rgba(245,158,11,0.3);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+    .de-ce-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 3.5rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .de-ce-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+    .de-ce-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ======================== PROCES ======================== */
+    #proces { background: var(--surface); }
+    .proces-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+    .proces-steps::before {
+      content: '';
+      position: absolute;
+      top: 44px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent) 0%, rgba(245,158,11,0.2) 100%);
+    }
+    .proces-step {
+      text-align: center;
+      padding: 0 20px 40px;
+      position: relative;
+    }
+    .pas-num {
+      width: 56px; height: 56px;
+      background: var(--accent);
+      color: #000;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      margin: 0 auto 24px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 0 6px var(--surface), 0 0 0 8px rgba(245,158,11,0.3);
+    }
+    .proces-step h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .proces-step p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ======================== PRETURI ======================== */
+    #preturi { background: var(--bg); }
+    .preturi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .pret-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+    .pret-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(160deg, #1a1200, var(--surface));
+      position: relative;
+    }
+    .pret-card.featured::after {
+      content: 'POPULAR';
+      position: absolute;
+      top: -12px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #000;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      padding: 3px 16px;
+      border-radius: 20px;
+    }
+    .pret-card:hover { border-color: rgba(245,158,11,0.5); transform: translateY(-4px); }
+    .pret-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+    .pret-range {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .pret-range span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+    .pret-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; }
+    .pret-lista { list-style: none; }
+    .pret-lista li {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pret-lista li:last-child { border-bottom: none; }
+    .pret-lista li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+
+    /* ======================== GALERIE ======================== */
+    #galerie { background: var(--surface); }
+    .galerie-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .galerie-item {
+      aspect-ratio: 4/3;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s, filter 0.3s;
+      overflow: hidden;
+      position: relative;
+    }
+    .galerie-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+      transition: background 0.3s;
+    }
+    .galerie-item:hover { transform: scale(1.03); }
+    .galerie-item:hover::after { background: rgba(0,0,0,0.15); }
+    .galerie-item span { position: relative; z-index: 1; margin-top: 8px; font-size: 0.85rem; }
+    .galerie-item .ico { font-size: 2.2rem; position: relative; z-index: 1; }
+    .gi-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .gi-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .gi-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .gi-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+    .gi-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    .gi-6 { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+
+    /* ======================== RECENZII ======================== */
+    #recenzii { background: var(--bg); }
+    .recenzii-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .recenzie-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .recenzie-card:hover {
+      border-color: rgba(245,158,11,0.25);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+    .stars { color: var(--accent); font-size: 1.1rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .recenzie-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+    .recenzie-autor {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .recenzie-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #000;
+    }
+    .a1 { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+    .a2 { background: linear-gradient(135deg, #60a5fa, #3b82f6); }
+    .a3 { background: linear-gradient(135deg, #34d399, #10b981); }
+    .recenzie-autor-info strong { display: block; font-size: 0.95rem; font-weight: 600; }
+    .recenzie-autor-info small { color: var(--muted); font-size: 0.82rem; }
+
+    /* ======================== CONTACT ======================== */
+    #contact { background: var(--surface); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-info-items { display: flex; flex-direction: column; gap: 28px; }
+    .contact-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .contact-item-icon {
+      width: 48px; height: 48px;
+      min-width: 48px;
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(245,158,11,0.25);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .contact-item-text strong { display: block; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+    .contact-item-text span { color: var(--text); font-size: 0.98rem; }
+    .contact-map {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .urgenta-banner {
+      background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(245,158,11,0.05));
+      border: 1px solid rgba(245,158,11,0.3);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .urgenta-icon { font-size: 2rem; }
+    .urgenta-text strong { display: block; font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .urgenta-text span { color: var(--muted); font-size: 0.9rem; }
+    .urgenta-tel {
+      margin-left: auto;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ======================== PROGRAM ======================== */
+    .program-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+    }
+    .program-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+    .program-table tr:last-child { border-bottom: none; }
+    .program-table td {
+      padding: 10px 0;
+      font-size: 0.92rem;
+    }
+    .program-table td:first-child { color: var(--muted); }
+    .program-table td:last-child { text-align: right; font-weight: 500; }
+    .program-table .azi td { color: var(--accent); font-weight: 600; }
+    .inchis { color: var(--muted) !important; }
+
+    /* ======================== FOOTER ======================== */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 60px 5% 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-top: 16px;
+      max-width: 320px;
+    }
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .footer-badge {
+      background: rgba(245,158,11,0.1);
+      border: 1px solid rgba(245,158,11,0.2);
+      color: var(--accent);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* ======================== RESPONSIVE ======================== */
+    @media (max-width: 900px) {
+      nav { padding: 0 4%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-diagonal { width: 0; }
+      .hero-bg-icon { display: none; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .galerie-grid { grid-template-columns: repeat(2, 1fr); }
+      .proces-steps::before { display: none; }
+      .urgenta-banner { flex-wrap: wrap; }
+      .urgenta-tel { margin-left: 0; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 70px 5%; }
+      .hero { padding-top: 100px; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .galerie-grid { grid-template-columns: 1fr; }
+      .preturi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== DEMO BANNER ===================== -->
+<style>
+  @media (max-width: 600px) {
+    #demo-banner { padding: 8px 10px !important; font-size: 13px !important; }
+    #demo-banner .hide-on-mobile { display: none !important; }
+    #nav { top: 34px !important; }
+  }
+</style>
+<div id="demo-banner" style="
+  background: linear-gradient(135deg, #1e3a5f, #2563eb);
+  color: white;
+  text-align: center;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-family: sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 99999;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+">
+  🌐 <strong>Site demo</strong>
+  <span class="hide-on-mobile"> — Acesta este un exemplu de cum ar putea arăta site-ul afacerii dvs. &nbsp;|&nbsp; <span style="opacity:0.85;">Design personalizat · Livrat în 3-5 zile · Prețuri accesibile</span></span>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">Electro<span>Volt</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicii">Servicii</a></li>
+    <li><a href="#de-ce-noi">De ce noi</a></li>
+    <li><a href="#preturi">Prețuri</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#recenzii">Recenzii</a></li>
+    <li><a href="#contact" class="nav-cta">📞 Sună acum</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#servicii">Servicii</a>
+  <a href="#de-ce-noi">De ce noi</a>
+  <a href="#preturi">Prețuri</a>
+  <a href="#galerie">Galerie</a>
+  <a href="#recenzii">Recenzii</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-diagonal"></div>
+  <div class="hero-bg-icon">⚡</div>
+  <div class="hero-content">
+    <div class="hero-badge">⚡ Electrician Autorizat ANRE · Cluj-Napoca</div>
+    <h1>Instalații Electrice <em>Sigure</em> și Profesionale</h1>
+    <p class="hero-desc">
+      ElectroVolt Instalații — executăm orice lucrare electrică rezidențială sau comercială.
+      Intervenții rapide, materiale de calitate și garanție pe toată lucrarea.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">⚡ Solicită Deviz Gratuit</a>
+      <a href="#servicii" class="btn-outline">→ Vezi Servicii</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num" data-count="850">0</div>
+        <div class="hero-stat-lbl">Lucrări finalizate</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" data-count="13">0</div>
+        <div class="hero-stat-lbl">Ani experiență</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" data-count="98">0</div>
+        <div class="hero-stat-lbl">% clienți mulțumiți</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" data-count="24">0</div>
+        <div class="hero-stat-lbl">Urgențe 24/7</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERVICII ===================== -->
+<section id="servicii">
+  <div class="section-label">Ce oferim</div>
+  <h2 class="section-title reveal">Servicii <span>Electrice Complete</span></h2>
+  <p class="section-sub reveal">De la prize și întrerupătoare până la instalații complete industriale — rezolvăm orice cu promptitudine și profesionalism.</p>
+
+  <div class="servicii-grid">
+    <div class="serviciu-card reveal">
+      <span class="serviciu-icon">🏠</span>
+      <h3>Instalații Rezidențiale</h3>
+      <p>Instalații electrice complete pentru apartamente, case și vile. Tablou electric, prize, întrerupătoare, iluminat interior și exterior.</p>
+      <div class="serviciu-pret">de la 150 RON / cameră</div>
+    </div>
+    <div class="serviciu-card reveal">
+      <span class="serviciu-icon">🏢</span>
+      <h3>Instalații Comerciale</h3>
+      <p>Proiectăm și executăm instalații electrice pentru birouri, magazine, restaurante și spații comerciale de orice dimensiune.</p>
+      <div class="serviciu-pret">deviz gratuit</div>
+    </div>
+    <div class="serviciu-card reveal">
+      <span class="serviciu-icon">🔌</span>
+      <h3>Tablouri Electrice</h3>
+      <p>Montaj, înlocuire și upgrade tablouri electrice. Siguranțe automate, disjunctoare diferențiale, protecție MPP.</p>
+      <div class="serviciu-pret">800 – 2.500 RON</div>
+    </div>
+    <div class="serviciu-card reveal">
+      <span class="serviciu-icon">🚨</span>
+      <h3>Intervenții de Urgență</h3>
+      <p>Disponibili 24/7 pentru pene de curent, scurtcircuite sau orice avarie electrică urgentă. Răspuns în max. 90 minute.</p>
+      <div class="serviciu-pret">200 – 450 RON</div>
+    </div>
+    <div class="serviciu-card reveal">
+      <span class="serviciu-icon">☀️</span>
+      <h3>Panouri Fotovoltaice</h3>
+      <p>Instalare sisteme solare fotovoltaice on-grid și off-grid. Branșament, cablare, configurare invertor și montaj panouri.</p>
+      <div class="serviciu-pret">de la 8.000 RON</div>
+    </div>
+    <div class="serviciu-card reveal">
+      <span class="serviciu-icon">🔍</span>
+      <h3>Verificări & Revizie</h3>
+      <p>Revizie periodică a instalației electrice, verificare continuitate, termovizie, raport tehnic și buletine de verificare ANRE.</p>
+      <div class="serviciu-pret">200 – 500 RON</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DE CE NOI ===================== -->
+<section id="de-ce-noi">
+  <div class="section-label">Avantajele noastre</div>
+  <h2 class="section-title reveal">De ce să alegi <span>ElectroVolt</span>?</h2>
+  <p class="section-sub reveal">Lucrăm cu materiale certificate, respectăm normele ANRE și garantăm fiecare lucrare executată.</p>
+
+  <div class="de-ce-grid">
+    <div class="de-ce-card reveal">
+      <div class="de-ce-num">⚡</div>
+      <h3>Autorizat ANRE</h3>
+      <p>Electrician autorizat gradul IB/IIB. Toate lucrările sunt conforme normelor tehnice în vigoare și pot fi verificate oficial.</p>
+    </div>
+    <div class="de-ce-card reveal">
+      <div class="de-ce-num">2 ani</div>
+      <h3>Garanție Extinsă</h3>
+      <p>Oferim 2 ani garanție pentru lucrările executate. Dacă apare o problemă din cauza noastră, revenim fără costuri suplimentare.</p>
+    </div>
+    <div class="de-ce-card reveal">
+      <div class="de-ce-num">90′</div>
+      <h3>Răspuns Rapid</h3>
+      <p>Suntem în Cluj-Napoca și intervenim în maxim 90 de minute pentru urgențe. Fără așteptări lungi în situații critice.</p>
+    </div>
+    <div class="de-ce-card reveal">
+      <div class="de-ce-num">0</div>
+      <h3>Deviz Gratuit</h3>
+      <p>Inspecție la fața locului și deviz complet fără nicio obligație. Știi exact costul înainte să decizi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROCES ===================== -->
+<section id="proces">
+  <div class="section-label">Cum lucrăm</div>
+  <h2 class="section-title reveal">Procesul nostru în <span>4 pași simpli</span></h2>
+  <p class="section-sub reveal">De la primul contact până la recepția lucrării — totul rapid, transparent și fără surprize neplăcute.</p>
+
+  <div class="proces-steps">
+    <div class="proces-step reveal">
+      <div class="pas-num">1</div>
+      <h3>Contactează-ne</h3>
+      <p>Sună sau trimite un mesaj. Descrie problema sau lucrarea dorită — suntem disponibili Luni–Sâmbătă.</p>
+    </div>
+    <div class="proces-step reveal">
+      <div class="pas-num">2</div>
+      <h3>Evaluare & Deviz</h3>
+      <p>Venim la fața locului, evaluăm situația și îți oferim un deviz detaliat și transparent, fără costuri ascunse.</p>
+    </div>
+    <div class="proces-step reveal">
+      <div class="pas-num">3</div>
+      <h3>Execuție Lucrare</h3>
+      <p>Executăm lucrarea cu materiale certificate, respectând toate normele tehnice și de siguranță ANRE.</p>
+    </div>
+    <div class="proces-step reveal">
+      <div class="pas-num">4</div>
+      <h3>Recepție & Garanție</h3>
+      <p>Verificăm împreună lucrarea finalizată și emitem documentele de garanție. Plata se face după recepție.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRETURI ===================== -->
+<section id="preturi">
+  <div class="section-label">Tarife orientative</div>
+  <h2 class="section-title reveal">Prețuri <span>Transparente</span></h2>
+  <p class="section-sub reveal">Fiecare lucrare este unică — prețurile finale se stabilesc după deviz. Acestea sunt tarife orientative pentru cele mai frecvente lucrări.</p>
+
+  <div class="preturi-grid">
+    <div class="pret-card reveal">
+      <h3>Intervenții Mici</h3>
+      <div class="pret-range">50 – 200 <span>RON</span></div>
+      <p>Reparații și înlocuiri punctuale, rapide și fără bătăi de cap.</p>
+      <ul class="pret-lista">
+        <li>Montaj priză / întrerupător: 50–80 RON</li>
+        <li>Înlocuire siguranță / disjunctor: 60–100 RON</li>
+        <li>Reparație corp de iluminat: 80–150 RON</li>
+        <li>Detectare defect instalație: 100–200 RON</li>
+      </ul>
+    </div>
+    <div class="pret-card featured reveal">
+      <h3>Instalații Apartament</h3>
+      <div class="pret-range">1.500 – 6.000 <span>RON</span></div>
+      <p>Instalație electrică completă sau parțială pentru apartament.</p>
+      <ul class="pret-lista">
+        <li>Garsonieră completă: 1.500–2.500 RON</li>
+        <li>Apartament 2 camere: 2.500–4.000 RON</li>
+        <li>Apartament 3 camere: 3.500–6.000 RON</li>
+        <li>Tablou electric nou: 800–2.000 RON</li>
+      </ul>
+    </div>
+    <div class="pret-card reveal">
+      <h3>Lucrări Speciale</h3>
+      <div class="pret-range">400 – 15.000+ <span>RON</span></div>
+      <p>Proiecte complexe, comerciale sau instalații fotovoltaice.</p>
+      <ul class="pret-lista">
+        <li>Revizie instalație + buletin: 200–500 RON</li>
+        <li>Branșament curent trifazat: 800–2.000 RON</li>
+        <li>Sistem fotovoltaic 3 kWp: de la 8.000 RON</li>
+        <li>Instalație comercială: deviz personalizat</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALERIE ===================== -->
+<section id="galerie">
+  <div class="section-label">Portofoliu</div>
+  <h2 class="section-title reveal">Lucrări <span>Realizate</span></h2>
+  <p class="section-sub reveal">Câteva exemple din proiectele noastre recente — de la apartamente la spații comerciale.</p>
+
+  <div class="galerie-grid">
+    <div class="galerie-item gi-1 reveal">
+      <div class="ico">🔌</div>
+      <span>📷 Tablou electric modernizat</span>
+    </div>
+    <div class="galerie-item gi-2 reveal">
+      <div class="ico">🏠</div>
+      <span>📷 Instalație apartament nou</span>
+    </div>
+    <div class="galerie-item gi-3 reveal">
+      <div class="ico">💡</div>
+      <span>📷 Iluminat arhitectural</span>
+    </div>
+    <div class="galerie-item gi-4 reveal">
+      <div class="ico">☀️</div>
+      <span>📷 Panouri fotovoltaice</span>
+    </div>
+    <div class="galerie-item gi-5 reveal">
+      <div class="ico">🏢</div>
+      <span>📷 Instalație birou comercial</span>
+    </div>
+    <div class="galerie-item gi-6 reveal">
+      <div class="ico">⚙️</div>
+      <span>📷 Tablou industrial trifazat</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RECENZII ===================== -->
+<section id="recenzii">
+  <div class="section-label">Ce spun clienții</div>
+  <h2 class="section-title reveal">Recenzii <span>Verificate</span></h2>
+  <p class="section-sub reveal">Satisfacția clienților noștri este cel mai bun argument. Iată câteva opinii reale.</p>
+
+  <div class="recenzii-grid">
+    <div class="recenzie-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="recenzie-text">
+        "Am apelat la ElectroVolt pentru o instalație electrică completă în apartamentul renovat din Mărăști.
+        Lucru impecabil, bine ordonat, respectând termenele promise. Tabloul electric arată ca la carte.
+        Recomand cu încredere!"
+      </p>
+      <div class="recenzie-autor">
+        <div class="recenzie-avatar a1">AM</div>
+        <div class="recenzie-autor-info">
+          <strong>Alexandru Moldovan</strong>
+          <small>Cluj-Napoca, Mărăști</small>
+        </div>
+      </div>
+    </div>
+    <div class="recenzie-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="recenzie-text">
+        "Ne-a rămas fără curent sâmbătă seara — scurtcircuit la tablou. ElectroVolt a venit în 45 de minute
+        și a rezolvat totul. Prețul a fost corect și omul a lucrat și bine și curat.
+        Sunt clientul lor de acum!"
+      </p>
+      <div class="recenzie-autor">
+        <div class="recenzie-avatar a2">IP</div>
+        <div class="recenzie-autor-info">
+          <strong>Ioana Popa</strong>
+          <small>Cluj-Napoca, Mănăștur</small>
+        </div>
+      </div>
+    </div>
+    <div class="recenzie-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="recenzie-text">
+        "Am angajat ElectroVolt pentru instalația electrică a magazinului nostru din centru.
+        Profesionalism total — deviz clar, lucrare curată, termen respectat. Până și inspectorul
+        DSU a apreciat calitatea instalației. Mulțumesc echipei!"
+      </p>
+      <div class="recenzie-autor">
+        <div class="recenzie-avatar a3">RB</div>
+        <div class="recenzie-autor-info">
+          <strong>Radu Bota</strong>
+          <small>Proprietar magazin, Centru</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+  <div class="section-label">Contactează-ne</div>
+  <h2 class="section-title reveal">Suntem la <span>un apel distanță</span></h2>
+  <p class="section-sub reveal">Solicită deviz gratuit sau programează o vizită. Răspundem în cel mult 2 ore în zilele lucrătoare.</p>
+
+  <div class="urgenta-banner reveal">
+    <div class="urgenta-icon">🚨</div>
+    <div class="urgenta-text">
+      <strong>Urgență electrică? Suntem disponibili 24/7</strong>
+      <span>Intervenție rapidă în termen de 60–90 minute pe toată aria metropolitană Cluj</span>
+    </div>
+    <a href="tel:+40742183476" class="urgenta-tel">+40 742 183 476</a>
+  </div>
+
+  <div class="contact-grid">
+    <div>
+      <div class="contact-info-items">
+        <div class="contact-item reveal">
+          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-text">
+            <strong>Telefon</strong>
+            <span>+40 742 183 476</span>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-item-icon">📧</div>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <span>contact@electrovolt-cluj.ro</span>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Adresă sediu</strong>
+            <span>Str. Fabricii de Zahăr 23, Cluj-Napoca</span>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-item-icon">🕐</div>
+          <div class="contact-item-text">
+            <strong>Program de lucru</strong>
+            <span>Luni – Vineri: 08:00 – 18:00 | Sâmbătă: 09:00 – 14:00</span>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-item-icon">🏅</div>
+          <div class="contact-item-text">
+            <strong>Autorizație ANRE</strong>
+            <span>Electrician autorizat gradul IB/IIB · Nr. AUT-ANRE-4872/2014</span>
+          </div>
+        </div>
+      </div>
+
+      <table class="program-table reveal" style="margin-top: 40px;">
+        <tr class="azi">
+          <td>Luni – Vineri</td>
+          <td>08:00 – 18:00</td>
+        </tr>
+        <tr>
+          <td>Sâmbătă</td>
+          <td>09:00 – 14:00</td>
+        </tr>
+        <tr>
+          <td>Duminică</td>
+          <td class="inchis">Urgențe doar</td>
+        </tr>
+        <tr>
+          <td>Urgențe</td>
+          <td style="color: var(--accent); font-weight: 700;">24 / 7</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="contact-map reveal">
+      <iframe
+        src="https://www.google.com/maps?q=46.7712,23.6236&z=15&output=embed"
+        width="100%" height="480" style="border:0; display:block;"
+        allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="text-decoration:none; display:inline-flex; align-items:center; gap:10px;">
+        <div class="nav-logo-icon">⚡</div>
+        <div class="nav-logo-text">Electro<span>Volt</span> Instalații</div>
+      </div>
+      <p>Electrician autorizat ANRE în Cluj-Napoca. Servicii electrice rezidențiale și comerciale cu garanție 2 ani. Înființat în 2011 cu misiunea de a oferi lucrări sigure, curate și la prețuri corecte.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Servicii</h4>
+      <ul>
+        <li><a href="#servicii">Instalații rezidențiale</a></li>
+        <li><a href="#servicii">Instalații comerciale</a></li>
+        <li><a href="#servicii">Tablouri electrice</a></li>
+        <li><a href="#servicii">Urgențe 24/7</a></li>
+        <li><a href="#servicii">Panouri fotovoltaice</a></li>
+        <li><a href="#servicii">Verificări ANRE</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informații</h4>
+      <ul>
+        <li><a href="#de-ce-noi">De ce noi</a></li>
+        <li><a href="#proces">Cum lucrăm</a></li>
+        <li><a href="#preturi">Prețuri orientative</a></li>
+        <li><a href="#galerie">Portofoliu</a></li>
+        <li><a href="#recenzii">Recenzii</a></li>
+        <li><a href="#contact">Contact & Hartă</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 ElectroVolt Instalații SRL · CUI: RO29874563 · Str. Fabricii de Zahăr 23, Cluj-Napoca</p>
+    <span class="footer-badge">⚡ Autorizat ANRE IB/IIB</span>
+  </div>
+</footer>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Count-up animation
+  const counters = document.querySelectorAll('[data-count]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count);
+        const suffix = el.textContent.replace(/[0-9]/g, '');
+        const duration = 1600;
+        const step = target / (duration / 16);
+        let current = 0;
+        const timer = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = Math.floor(current) + (target === 24 ? '/7' : (target === 98 ? '%' : '+'));
+          if (current >= target) clearInterval(timer);
+        }, 16);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  // Smooth close mobile menu on scroll
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 10) mobileMenu.classList.remove('open');
+  });
+</script>
+
+</body>
+</html>
